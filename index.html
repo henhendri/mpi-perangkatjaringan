@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Perangkat Jaringan Komputer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar cantik untuk konten materi */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-2 sm:p-4 overflow-y-auto md:overflow-hidden">
+
+    <!-- Container Utama: Menyesuaikan viewport desktop (85vh) agar tidak terpotong -->
+    <div class="w-full max-w-[1500px] min-h-[650px] md:h-[85vh] bg-slate-800 rounded-2xl md:rounded-3xl shadow-2xl border border-slate-700 overflow-hidden flex flex-col relative">
+        
+        <!-- Header / Navigasi Atas -->
+        <header class="bg-slate-850 border-b border-slate-700 px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 z-10">
+            <div class="flex items-center space-x-3 w-full sm:w-auto">
+                <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                    <i data-lucide="network" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base md:text-lg font-extrabold text-white tracking-wide leading-tight">PERANGKAT JARINGAN KOMPUTER</h1>
+                    <p class="text-[10px] sm:text-xs text-indigo-400 font-medium">Informatika SMA Kelas X • Fase E</p>
+                </div>
+            </div>
+
+            <!-- Identitas Guru -->
+            <div class="flex items-center space-x-3 text-right self-end sm:self-auto">
+                <div class="text-right">
+                    <p class="text-[10px] text-slate-400">Penyusun:</p>
+                    <p class="text-xs sm:text-sm font-semibold text-white">Hendri Setiadi, S.Tr.Kom., Gr.</p>
+                    <p class="text-[10px] text-indigo-300 font-medium">SMAN 20 Bandung</p>
+                </div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-300 font-bold text-xs sm:text-sm">
+                    HS
+                </div>
+            </div>
+        </header>
+
+        <!-- Area Konten Utama (Kiri: Materi & Kuis, Kanan: 3D Viewer) -->
+        <main class="flex-1 flex flex-col md:flex-row overflow-hidden min-h-0">
+            
+            <!-- SEPARUH KIRI: Menu Fitur & Konten (Tujuan, Materi, Evaluasi) -->
+            <section class="w-full md:w-1/2 flex flex-col border-b md:border-b-0 md:border-r border-slate-700 bg-slate-850/50 h-[55vh] md:h-full">
+                <!-- Tab Menu Navigasi Samping Kiri -->
+                <div class="flex border-b border-slate-700 bg-slate-900/30 p-2 gap-1.5">
+                    <button onclick="switchTab('tujuan')" id="btn-tujuan" class="tab-btn flex-1 py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 bg-indigo-600 text-white shadow-lg shadow-indigo-600/20">
+                        <i data-lucide="target" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        Tujuan
+                    </button>
+                    <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn flex-1 py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        Materi
+                    </button>
+                    <button onclick="switchTab('evaluasi')" id="btn-evaluasi" class="tab-btn flex-1 py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-300 text-slate-400 hover:text-slate-200 hover:bg-slate-700/50">
+                        <i data-lucide="clipboard-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+                        Evaluasi
+                    </button>
+                </div>
+
+                <!-- Konten Dinamis Tab Kiri (Dengan Scroll Internal Mandiri) -->
+                <div class="flex-1 overflow-y-auto p-4 sm:p-6 custom-scrollbar text-slate-300 text-sm">
+                    
+                    <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                    <div id="tab-tujuan" class="tab-content space-y-4 sm:space-y-5 animate-fade-in">
+                        <div class="bg-indigo-600/10 border border-indigo-500/30 rounded-xl sm:rounded-2xl p-4 sm:p-5">
+                            <h3 class="text-xs sm:text-sm md:text-base font-bold text-indigo-300 mb-2.5 flex items-center gap-2">
+                                <i data-lucide="compass" class="w-4.5 h-4.5 text-indigo-400"></i>
+                                Capaian Pembelajaran (Fase E)
+                            </h3>
+                            <p class="leading-relaxed text-slate-300 text-[11px] sm:text-xs">
+                                Pada akhir fase E, peserta didik mampu memahami komponen, fungsi, dan cara kerja perangkat keras jaringan komputer serta memvisualisasikannya dalam kehidupan sehari-hari maupun lingkungan sekitar.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-white text-xs sm:text-sm">Tujuan Pembelajaran:</h4>
+                            <div class="grid gap-2.5">
+                                <div class="flex items-start gap-3 bg-slate-800/40 p-3 rounded-xl border border-slate-700/50">
+                                    <span class="flex-shrink-0 w-5 h-5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-xs">1</span>
+                                    <p class="text-[11px] sm:text-xs text-slate-300">Mengidentifikasi berbagai jenis perangkat jaringan komputer beserta fungsi spesifiknya.</p>
+                                </div>
+                                <div class="flex items-start gap-3 bg-slate-800/40 p-3 rounded-xl border border-slate-700/50">
+                                    <span class="flex-shrink-0 w-5 h-5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-xs">2</span>
+                                    <p class="text-[11px] sm:text-xs text-slate-300">Membedakan fungsionalitas dan peran fisik perangkat switch, hub, router, modem, dan access point.</p>
+                                </div>
+                                <div class="flex items-start gap-3 bg-slate-800/40 p-3 rounded-xl border border-slate-700/50">
+                                    <span class="flex-shrink-0 w-5 h-5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-xs">3</span>
+                                    <p class="text-[11px] sm:text-xs text-slate-300">Menganalisis skenario penggunaan perangkat jaringan untuk menyambungkan koneksi internet lokal (LAN).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Petunjuk Interaksi 3D -->
+                        <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 sm:p-4 flex items-start gap-2.5">
+                            <i data-lucide="help-circle" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <h5 class="text-[11px] sm:text-xs font-bold text-amber-300 mb-1">Petunjuk Belajar 3D/AR:</h5>
+                                <p class="text-[10px] sm:text-xs text-slate-300 leading-relaxed">
+                                    Gunakan panel sebelah kanan untuk berinteraksi dengan model 3D perangkat jaringan. Klik dan tahan mouse untuk memutar objek, scroll untuk zoom, atau aktifkan fitur AR pada perangkat mobile Anda.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: URAIAN MATERI (DITAMBAHKAN IKON PERANGKAT) -->
+                    <div id="tab-materi" class="tab-content space-y-5 sm:space-y-6 hidden animate-fade-in">
+                        <!-- Sub materi 1 -->
+                        <div class="space-y-3">
+                            <h3 class="text-sm sm:text-base font-bold text-white border-b border-indigo-500/30 pb-1.5 flex items-center gap-2">
+                                <span class="text-indigo-400">01.</span> Pengenalan Perangkat Jaringan
+                            </h3>
+                            <p class="text-[11px] sm:text-xs leading-relaxed text-slate-300">
+                                Perangkat keras jaringan adalah komponen-komponen fisik yang digunakan untuk menghubungkan komputer, server, atau perangkat pintar lainnya ke dalam satu kesatuan sistem jaringan agar dapat saling bertukar data dan sumber daya.
+                            </p>
+                        </div>
+
+                        <!-- Sub materi 2 dengan ikon visual perangkat keras -->
+                        <div class="space-y-3">
+                            <h3 class="text-sm sm:text-base font-bold text-white border-b border-indigo-500/30 pb-1.5 flex items-center gap-2">
+                                <span class="text-indigo-400">02.</span> Jenis-jenis Perangkat Utama
+                            </h3>
+                            
+                            <div class="grid gap-3">
+                                <!-- Card 1: Router -->
+                                <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700 flex gap-3.5 items-start">
+                                    <div class="p-2.5 bg-rose-500/10 border border-rose-500/20 rounded-lg text-rose-400 flex-shrink-0">
+                                        <i data-lucide="router" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <h4 class="font-bold text-rose-300 text-[11px] sm:text-xs tracking-wider uppercase">Router</h4>
+                                        <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                                            Perangkat cerdas yang bertugas menghubungkan dua atau lebih jaringan yang berbeda sub-net (seperti LAN rumah ke internet global) serta menentukan rute terbaik dalam transmisi paket data.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2: Switch -->
+                                <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700 flex gap-3.5 items-start">
+                                    <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400 flex-shrink-0">
+                                        <i data-lucide="server" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <h4 class="font-bold text-emerald-300 text-[11px] sm:text-xs tracking-wider uppercase">Switch</h4>
+                                        <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                                            Perangkat sentral LAN yang menghubungkan banyak komputer. Switch bekerja di Layer 2 (Data Link) dan mengirim data secara langsung ke alamat fisik penerima (*MAC Address*) secara spesifik.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Card 3: Access Point -->
+                                <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700 flex gap-3.5 items-start">
+                                    <div class="p-2.5 bg-cyan-500/10 border border-cyan-500/20 rounded-lg text-cyan-400 flex-shrink-0">
+                                        <i data-lucide="wifi" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <h4 class="font-bold text-cyan-300 text-[11px] sm:text-xs tracking-wider uppercase">Access Point</h4>
+                                        <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                                            Pemancar sinyal nirkabel (Wi-Fi) yang mengubah koneksi kabel lokal menjadi jaringan radio udara agar gawai cerdas atau laptop dapat terhubung tanpa sambungan kabel fisik.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4: Modem -->
+                                <div class="bg-slate-800/60 p-3.5 rounded-xl border border-slate-700 flex gap-3.5 items-start">
+                                    <div class="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg text-amber-400 flex-shrink-0">
+                                        <i data-lucide="globe" class="w-5 h-5"></i>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <h4 class="font-bold text-amber-300 text-[11px] sm:text-xs tracking-wider uppercase">Modem</h4>
+                                        <p class="text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                                            Penghubung utama ke ISP. Berfungsi menerjemahkan sinyal analog pembawa internet (fiber/telepon) menjadi sinyal digital (*modulasi/demodulasi*) yang dipahami oleh router sekolah atau komputer kita.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: EVALUASI (10 SOAL) -->
+                    <div id="tab-evaluasi" class="tab-content hidden animate-fade-in h-full flex flex-col justify-between">
+                        
+                        <!-- Header Status Kuis -->
+                        <div id="quiz-intro" class="space-y-4">
+                            <div class="bg-indigo-600/15 border border-indigo-500/30 rounded-xl p-4 sm:p-5 text-center">
+                                <i data-lucide="award" class="w-10 h-10 sm:w-12 sm:h-12 text-indigo-400 mx-auto mb-2"></i>
+                                <h3 class="text-sm sm:text-base font-bold text-white">Evaluasi Pemahaman Materi</h3>
+                                <p class="text-[11px] sm:text-xs text-slate-300 mt-1">Uji kemampuan Anda dengan menyelesaikan 10 soal evaluasi pilihan ganda di bawah ini.</p>
+                                <button onclick="startQuiz()" class="mt-4 px-5 sm:px-6 py-2 sm:py-2.5 bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold rounded-lg sm:rounded-xl text-[11px] sm:text-xs transition-all duration-200">
+                                    Mulai Evaluasi
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Area Tampilan Soal (Aktif saat kuis dimulai) -->
+                        <div id="quiz-area" class="hidden space-y-4 flex-1 flex flex-col justify-between">
+                            
+                            <!-- Progres & Timer -->
+                            <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                                <span class="text-[11px] sm:text-xs font-bold text-indigo-400" id="question-counter">Soal 1 dari 10</span>
+                                <div class="w-1/2 bg-slate-700 h-1.5 sm:h-2 rounded-full overflow-hidden">
+                                    <div id="progress-bar" class="bg-indigo-500 h-full transition-all duration-300" style="width: 10%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Detail Pertanyaan -->
+                            <div class="py-1">
+                                <h4 id="question-text" class="text-xs sm:text-sm font-bold text-white leading-relaxed">
+                                    Pertanyaan akan muncul di sini...
+                                </h4>
+                            </div>
+
+                            <!-- Opsi Jawaban (5 Pilihan) -->
+                            <div class="space-y-2" id="options-container">
+                                <!-- Opsi di-render via Javascript -->
+                            </div>
+
+                            <!-- Navigasi Kuis -->
+                            <div class="flex items-center justify-between pt-3 sm:pt-4 border-t border-slate-700 mt-auto">
+                                <button id="btn-prev" onclick="prevQuestion()" class="px-3 py-1.5 sm:px-4 sm:py-2 bg-slate-850 hover:bg-slate-700 border border-slate-600 text-slate-200 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i> Kembali
+                                </button>
+                                <button id="btn-next" onclick="nextQuestion()" class="px-3 py-1.5 sm:px-4 sm:py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 transition-all">
+                                    Lanjut <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Area Hasil Kuis -->
+                        <div id="quiz-result" class="hidden text-center space-y-4 py-4 sm:py-6">
+                            <div class="w-16 h-16 sm:w-20 sm:h-20 bg-indigo-500/20 border border-indigo-500/40 rounded-full flex items-center justify-center mx-auto mb-1 text-indigo-300">
+                                <i data-lucide="trophy" class="w-8 h-8 sm:w-10 sm:h-10"></i>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white">Evaluasi Selesai!</h3>
+                            <div class="bg-slate-800/80 p-3 sm:p-4 rounded-xl max-w-sm mx-auto border border-slate-700">
+                                <p class="text-[10px] sm:text-xs text-slate-400">Skor Anda:</p>
+                                <h4 class="text-2xl sm:text-3xl font-black text-indigo-400" id="final-score">0 / 100</h4>
+                                <p class="text-[10px] sm:text-xs text-slate-300 mt-2 leading-snug" id="score-message">Luar biasa! Tingkatkan terus belajarmu.</p>
+                            </div>
+                            <div class="flex justify-center gap-3">
+                                <button onclick="startQuiz()" class="px-4 py-2 sm:px-5 sm:py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg sm:rounded-xl text-xs font-bold transition-all">
+                                    Coba Lagi
+                                </button>
+                                <button onclick="switchTab('materi')" class="px-4 py-2 sm:px-5 sm:py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 rounded-lg sm:rounded-xl text-xs font-bold transition-all">
+                                    Review Materi
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SEPARUH KANAN: Media Interaktif 3D / AR (Responsif Penuh) -->
+            <section class="w-full md:w-1/2 h-[40vh] md:h-full bg-slate-900 relative flex flex-col">
+                <!-- Label Info Header Model 3D -->
+                <div class="absolute top-4 right-4 z-10 bg-slate-900/90 backdrop-blur border border-slate-700 px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-2 pointer-events-none">
+                    <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span class="text-xs font-bold text-white tracking-wide">3D INTERACTIVE VIEWER</span>
+                </div>
+
+                 <!--<div class="absolute top-4 left-4 z-10 bg-slate-900/90 backdrop-blur border border-slate-700 px-3 py-1.5 rounded-xl shadow-lg flex items-center gap-2 pointer-events-none">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    <span class="text-[10px] text-slate-300">Scan QR for AR Mode</span>
+                </div> -->
+
+                <!-- Iframe Container - Mengisi Space Sebelah Kanan secara Dinamis -->
+                <div class="w-full h-full flex-1 relative bg-slate-950">
+                    <iframe src='https://viewer.assemblrworld.com/Embed/-uGWn54LEvr8wJyzdHqT' 
+                            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                            allowFullScreen
+                            class="w-full h-full border-0 shadow-inner">
+                    </iframe>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900/90 border-t border-slate-800 px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[9px] sm:text-[10px] text-slate-400 z-10">
+            <p class="text-center sm:text-left">&copy; 2026 Mr. Hendri - SMAN 20 Bandung. All rights reserved.</p>
+            <!-- <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1"><i data-lucide="eye" class="w-3 h-3 text-indigo-400"></i> Interaksi Aktif</span>
+                <span class="flex items-center gap-1"><i data-lucide="cpu" class="w-3 h-3 text-indigo-400"></i> WebGL 2.0</span>
+            </div>-->
+        </footer>
+
+    </div>
+
+    <!-- Script Logika Kontrol Evaluasi dan UI -->
+    <script>
+        // Inisialisasi ikon Lucide pertama kali
+        lucide.createIcons();
+
+        // Data 10 Soal Evaluasi Pilihan Ganda
+        const quizData = [
+            {
+                question: "Perangkat jaringan komputer yang berfungsi untuk menghubungkan dua atau lebih sub-net jaringan berbeda, mengidentifikasi rute terbaik, dan meneruskan paket data ke tujuan luar jaringan lokal adalah...",
+                options: [
+                    "Switch",
+                    "Hub",
+                    "Router",
+                    "Access Point",
+                    "NIC (Network Interface Card)"
+                ],
+                correct: 2 // Router
+            },
+            {
+                question: "Manakah dari perangkat berikut yang bekerja mengirimkan paket data berdasarkan alamat fisik komputer (MAC Address) yang terekam pada tabel internalnya?",
+                options: [
+                    "Repeater",
+                    "Hub",
+                    "Modem",
+                    "Switch",
+                    "Router"
+                ],
+                correct: 3 // Switch
+            },
+            {
+                question: "Apa fungsi utama dari modulasi dan demodulasi yang dilakukan oleh perangkat Modem?",
+                options: [
+                    "Menyaring virus di jaringan internet",
+                    "Mengubah sinyal analog menjadi digital dan sebaliknya",
+                    "Memancarkan gelombang Wi-Fi berkecepatan tinggi",
+                    "Menghubungkan kabel LAN berjenis RJ45",
+                    "Mengamankan data transmisi dari pencurian data"
+                ],
+                correct: 1 // Mengubah sinyal analog...
+            },
+            {
+                question: "Mengapa Switch lebih efisien dibandingkan dengan Hub dalam mengirimkan lalu lintas paket data?",
+                options: [
+                    "Switch memancarkan sinyal radio tanpa kabel",
+                    "Switch mengirim data ke semua port yang aktif (broadcast) secara terus-menerus",
+                    "Switch mengirimkan paket data langsung ke port spesifik penerima (unicast)",
+                    "Switch harganya jauh lebih murah dan tidak perlu daya listrik",
+                    "Switch hanya bisa bekerja untuk satu jenis kabel saja"
+                ],
+                correct: 2 // Switch mengirimkan paket data langsung ke port spesifik
+            },
+            {
+                question: "Bila sebuah sekolah ingin memancarkan sinyal internet nirkabel (wireless) di area lapangan agar siswa dapat terhubung ke jaringan tanpa kabel, perangkat yang harus dipasang adalah...",
+                options: [
+                    "Access Point",
+                    "Switch",
+                    "LAN Card",
+                    "RJ-45 Connector",
+                    "Coaxial Cable"
+                ],
+                correct: 0 // Access Point
+            },
+            {
+                question: "Sebuah perangkat keras tambahan berupa kartu yang dipasang pada slot motherboard komputer agar komputer dapat tersambung ke jaringan LAN disebut...",
+                options: [
+                    "Modem Internal",
+                    "NIC / LAN Card",
+                    "Wireless Router",
+                    "SFP Module",
+                    "Fiber Optic Patchcord"
+                ],
+                correct: 1 // NIC / LAN Card
+            },
+            {
+                question: "Kabel UTP yang digunakan pada jaringan komputer dipasangkan dengan konektor berstandar khusus. Jenis konektor tersebut adalah...",
+                options: [
+                    "RJ-11",
+                    "BNC",
+                    "RJ-45",
+                    "ST Connector",
+                    "SC Connector"
+                ],
+                correct: 2 // RJ-45
+            },
+            {
+                question: "Perangkat jaringan yang berfungsi untuk memperkuat kembali sinyal kabel yang melemah akibat jarak tempuh kabel yang sangat jauh disebut...",
+                options: [
+                    "Repeater",
+                    "Router",
+                    "Bridge",
+                    "Gateway",
+                    "Multiplexer"
+                ],
+                correct: 0 // Repeater
+            },
+            {
+                question: "Perangkat yang berfungsi menggabungkan jaringan bertipe kabel fisik dengan jaringan nirkabel sehingga dapat berkomunikasi dalam domain yang sama adalah...",
+                options: [
+                    "Wireless Bridge / Access Point",
+                    "Switch Manageable",
+                    "Server DNS",
+                    "Network Firewall",
+                    "UTP Stripper"
+                ],
+                correct: 0 // Wireless Bridge / Access Point
+            },
+            {
+                question: "Pada model referensi OSI (Open Systems Interconnection), di layer manakah perangkat Router bekerja untuk menentukan jalur transmisi data?",
+                options: [
+                    "Layer 1 - Physical Layer",
+                    "Layer 2 - Data Link Layer",
+                    "Layer 3 - Network Layer",
+                    "Layer 4 - Transport Layer",
+                    "Layer 7 - Application Layer"
+                ],
+                correct: 2 // Layer 3 - Network Layer
+            }
+        ];
+
+        // State Kuis
+        let currentQuizIndex = 0;
+        let selectedAnswers = Array(quizData.length).fill(null);
+
+        // Fungsi berpindah Tab Menu Kiri
+        function switchTab(tabId) {
+            // Sembunyikan semua tab content
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Tampilkan tab terpilih
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Reset gaya tombol navigasi
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/20');
+                btn.classList.add('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-700/50');
+            });
+
+            // Warnai aktif tombol terpilih
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-slate-400', 'hover:text-slate-200', 'hover:bg-slate-700/50');
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/20');
+            
+            // Re-render Lucide icons
+            lucide.createIcons();
+        }
+
+        // Memulai Kuis
+        function startQuiz() {
+            currentQuizIndex = 0;
+            selectedAnswers = Array(quizData.length).fill(null);
+            document.getElementById('quiz-intro').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-area').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Render Soal dan Opsi Jawaban
+        function renderQuestion() {
+            const currentQuestionObj = quizData[currentQuizIndex];
+            
+            // Render Text Soal
+            document.getElementById('question-counter').innerText = `Soal ${currentQuizIndex + 1} dari ${quizData.length}`;
+            document.getElementById('question-text').innerText = currentQuestionObj.question;
+
+            // Render Progress Bar
+            const percent = ((currentQuizIndex + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Render Opsi Jawaban
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const optionLabels = ['A', 'B', 'C', 'D', 'E'];
+            
+            currentQuestionObj.options.forEach((option, idx) => {
+                const isSelected = selectedAnswers[currentQuizIndex] === idx;
+                
+                const optionBtn = document.createElement('button');
+                optionBtn.type = 'button';
+                optionBtn.onclick = () => selectOption(idx);
+                optionBtn.className = `w-full text-left p-2.5 sm:p-3 rounded-xl border text-[11px] sm:text-xs flex items-center gap-2.5 sm:gap-3 transition-all duration-200 ${
+                    isSelected 
+                    ? 'bg-indigo-600/20 border-indigo-500 text-indigo-200' 
+                    : 'bg-slate-800/40 border-slate-700 hover:bg-slate-800 hover:border-slate-600 text-slate-300'
+                }`;
+
+                optionBtn.innerHTML = `
+                    <span class="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-lg flex items-center justify-center font-bold border ${
+                        isSelected 
+                        ? 'bg-indigo-500 text-white border-indigo-400' 
+                        : 'bg-slate-900 text-slate-400 border-slate-700'
+                    }">${optionLabels[idx]}</span>
+                    <span>${option}</span>
+                `;
+
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Kontrol Teks Tombol Lanjut / Selesai
+            const btnNext = document.getElementById('btn-next');
+            if (currentQuizIndex === quizData.length - 1) {
+                btnNext.innerHTML = `Selesai <i data-lucide="check-circle-2" class="w-4 h-4"></i>`;
+            } else {
+                btnNext.innerHTML = `Lanjut <i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+            }
+            lucide.createIcons();
+
+            // Atur ketersediaan tombol Kembali
+            document.getElementById('btn-prev').disabled = currentQuizIndex === 0;
+            document.getElementById('btn-prev').className = `px-3 py-1.5 sm:px-4 sm:py-2 bg-slate-850 hover:bg-slate-700 border border-slate-600 text-slate-200 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 transition-colors ${
+                currentQuizIndex === 0 ? 'opacity-40 cursor-not-allowed' : ''
+            }`;
+        }
+
+        // Menyimpan Pilihan Opsi Jawaban Siswa
+        function selectOption(optionIndex) {
+            selectedAnswers[currentQuizIndex] = optionIndex;
+            renderQuestion(); // Re-render untuk merubah status warna terpilih
+        }
+
+        // Navigasi Maju
+        function nextQuestion() {
+            if (currentQuizIndex < quizData.length - 1) {
+                currentQuizIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        // Navigasi Mundur
+        function prevQuestion() {
+            if (currentQuizIndex > 0) {
+                currentQuizIndex--;
+                renderQuestion();
+            }
+        }
+
+        // Selesai Kuis & Hitung Skor Akhir
+        function finishQuiz() {
+            let correctAnswersCount = 0;
+            selectedAnswers.forEach((ans, index) => {
+                if (ans === quizData[index].correct) {
+                    correctAnswersCount++;
+                }
+            });
+
+            const finalScore = (correctAnswersCount / quizData.length) * 100;
+            
+            document.getElementById('quiz-area').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').innerText = `${finalScore} / 100`;
+
+            // Tentukan Pesan Berdasarkan Skor
+            let message = '';
+            if (finalScore === 100) {
+                message = 'Luar Biasa Sempurna! Anda memahami materi dengan sangat baik.';
+            } else if (finalScore >= 80) {
+                message = 'Bagus Sekali! Anda sudah menguasai sebagian besar materi.';
+            } else if (finalScore >= 60) {
+                message = 'Cukup Bagus! Silakan baca materi kembali untuk pemahaman maksimal.';
+            } else {
+                message = 'Masih kurang? Ayo pelajari lagi ulasan materi di tab sebelah kiri.';
+            }
+            document.getElementById('score-message').innerText = message;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
